@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Edit Post</h2>
+
+<form method="post">
+    <input name="title" value="{{ post.title }}" required>
+    <textarea name="content">{{ post.content }}</textarea>
+
+    <select name="category">
+        <option selected>{{ post.category }}</option>
+    </select>
+
+    <select name="status">
+        <option value="published">Published</option>
+        <option value="draft">Draft</option>
+    </select>
+
+    <button>Update</button>
+</form>
+
+{% endblock %}

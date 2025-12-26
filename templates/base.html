@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Blog</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="{{ session.get('theme','light') }}">
+
+<header>
+    <h1>📝 My Blog</h1>
+
+    <nav>
+        <a href="/">Home</a>
+
+        {% if session.get("user_id") %}
+            <a href="/create">Create</a>
+            <a href="/theme">🌓</a>
+
+            {% if session.role == "admin" %}
+                <a href="/admin">Admin</a>
+            {% endif %}
+
+            <span>👤 {{ session.username }}</span>
+            <a href="/logout">Logout</a>
+        {% else %}
+            <a href="/login">Login</a>
+            <a href="/register">Register</a>
+        {% endif %}
+    </nav>
+</header>
+
+<main>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+{% for cat,msg in messages %}
+<div class="flash {{ cat }}">{{ msg }}</div>
+{% endfor %}
+{% endwith %}
+
+{% block content %}{% endblock %}
+
+</main>
+</body>
+</html>

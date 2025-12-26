@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2 style="margin-bottom:20px;">📰 Latest Blog Posts</h2>
+
+<!-- 🔍 SEARCH BAR -->
+<form method="get" class="search">
+    <input name="search" placeholder="Search posts by title, content or author">
+    <button type="submit">Search</button>
+</form>
+
+<!-- 📦 POSTS LIST -->
+{% for post in posts %}
+<div class="post">
+
+    <!-- 🏷️ TITLE -->
+    <h3>{{ post.title }}</h3>
+
+    <!-- ℹ️ META INFO -->
+    <small style="display:block; margin-bottom:10px; opacity:0.8;">
+        ✍️ {{ post.username }} &nbsp;|&nbsp;
+        🏷️ {{ post.category }} &nbsp;|&nbsp;
+        🕒 {{ post.created_at }}
+    </small>
+
+    <!-- 📄 CONTENT -->
+    <p style="line-height:1.6;">
+        {{ post.content }}
+    </p>
+
+    <!-- ❤️ ACTION BAR -->
+    <div style="margin-top:15px; display:flex; align-items:center; gap:15px; flex-wrap:wrap;">
+        <span>❤️ {{ post.like_count }}</span>
+        <a href="/like/{{ post.id }}">Like</a>
+
+        {% if session.get("user_id") == post.user_id %}
+            <a href="/edit/{{ post.id }}">✏️ Edit</a>
+            <a href="/delete/{{ post.id }}" onclick="return confirm('Delete this post?')">🗑️ Delete</a>
+        {% endif %}
+    </div>
+
+    <!-- 💬 COMMENT FORM -->
+    {% if session.get("user_id") %}
+    <form method="post" action="/comment/{{ post.id }}" style="margin-top:15px;">
+        <input name="content" placeholder="Write a comment...">
+        <button type="submit">Comment</button>
+    </form>
+    {% endif %}
+    
+</div>
+{% else %}
+<p style="opacity:0.7;">No posts yet. Be the first one to write ✨</p>
+{% endfor %}
+
+{% endblock %}

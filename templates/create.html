@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Create Post</h2>
+
+<form method="post">
+    <input name="title" placeholder="Title" required>
+
+    <textarea name="content" placeholder="Content" required></textarea>
+
+    <select name="category">
+        <option>Tech</option>
+        <option>Life</option>
+        <option>Motivation</option>
+    </select>
+
+    <select name="status">
+        <option value="published">Publish</option>
+        <option value="draft">Save as Draft</option>
+    </select>
+
+    <button>Create</button>
+</form>
+
+{% endblock %}

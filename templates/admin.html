@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Admin Dashboard</h2>
+
+<ul>
+    <li>Total Users: {{ stats.users }}</li>
+    <li>Total Posts: {{ stats.posts }}</li>
+    <li>Total Comments: {{ stats.comments }}</li>
+</ul>
+
+{% endblock %}
